@@ -1,11 +1,7 @@
 using UnityEngine;
-using TMPro;
 
 public class GameManager : MonoBehaviour
 {
-    public TMP_Text timerText;
-    public TMP_Text scoreText;
-    public TMP_Text resultText;
     public Circle circle;
     public int nextSceneIndex = 3;
     public float timeLimit = 10f;
@@ -27,7 +23,7 @@ public class GameManager : MonoBehaviour
         }
 
         timeLeft = timeLimit;
-        resultText.text = "";
+        circle.transform.localScale /= GameStatManager.Difficulty;
         circle.MoveToRandomSpot();
         UpdateUI();
     }
@@ -47,9 +43,11 @@ public class GameManager : MonoBehaviour
 
     public void RegisterClick()
     {
-        if (gameOver || PauseMenu.IsPaused) return;
+        if (gameOver || Time.timeScale == 0f) return;
 
         clicks++;
+        GameFeel.Burst(circle.transform.position, Color.cyan);
+        AudioManager.Play("sfx_hit");
         if (clicks >= target) EndGame(true);
         else circle.MoveToRandomSpot();
         UpdateUI();
@@ -58,7 +56,6 @@ public class GameManager : MonoBehaviour
     void EndGame(bool won)
     {
         gameOver = true;
-        resultText.text = "";
         GameStatManager.addScore(100 * clicks);
         if (!won)
             GameStatManager.takeDamage(1, false);
@@ -71,7 +68,6 @@ public class GameManager : MonoBehaviour
 
     void UpdateUI()
     {
-        timerText.text = "Time: " + timeLeft.ToString("F1");
-        scoreText.text = clicks + " / " + target;
+        StageHud.SetStatus(clicks + " / " + target + "    Time " + timeLeft.ToString("F1"));
     }
 }

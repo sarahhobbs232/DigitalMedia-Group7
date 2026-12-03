@@ -44,7 +44,6 @@ public class PauseMenu : MonoBehaviour
         IsPaused = false;
         pauseBlocked = false;
         Time.timeScale = 1f;
-        AudioListener.pause = false;
 
         if (!GameStatManager.IsMinigameScene(scene.name))
             return;
@@ -56,7 +55,7 @@ public class PauseMenu : MonoBehaviour
         GameObject prefab = Resources.Load<GameObject>(PrefabResourcePath);
         if (prefab == null)
         {
-            Debug.LogWarning("PauseMenu prefab not found in Resources. Run Skill Check > Build Menus.");
+            Debug.LogWarning("PauseMenu prefab not found in Assets/Resources.");
             return;
         }
 
@@ -92,7 +91,6 @@ public class PauseMenu : MonoBehaviour
             {
                 IsPaused = false;
                 Time.timeScale = 1f;
-                AudioListener.pause = false;
             }
         }
     }
@@ -124,12 +122,12 @@ public class PauseMenu : MonoBehaviour
 
     public void Pause()
     {
-        if (IsPaused || pauseBlocked)
+        // timeScale is already 0 while the stage intro card is up.
+        if (IsPaused || pauseBlocked || Time.timeScale == 0f)
             return;
 
         IsPaused = true;
         Time.timeScale = 0f;
-        AudioListener.pause = true;
 
         if (statsText != null)
             statsText.text = $"Lives: {GameStatManager.health}     Score: {GameStatManager.score}";
@@ -148,7 +146,6 @@ public class PauseMenu : MonoBehaviour
 
         IsPaused = false;
         Time.timeScale = 1f;
-        AudioListener.pause = false;
 
         pausePanel.SetActive(false);
         pauseButton.SetActive(!pauseBlocked);

@@ -1,9 +1,7 @@
 using UnityEngine;
-using TMPro;
 
 public class PlatformManager : MonoBehaviour
 {
-    public TMP_Text timerText;
     public float timeLimit = 15f;
     public int nextSceneIndex = 0;
     public Transform player;
@@ -42,8 +40,11 @@ public class PlatformManager : MonoBehaviour
 
     public void Finish(bool won)
     {
+        if (gameOver) return;
+
         gameOver = true;
-        GameStatManager.addScore(100 * (int)(timeLimit - timeLeft));
+        if (won)
+            GameStatManager.addScore(100 * (int)timeLeft);
         if (!won)
             GameStatManager.takeDamage(1, false);
 
@@ -55,6 +56,6 @@ public class PlatformManager : MonoBehaviour
 
     void UpdateUI()
     {
-        timerText.text = "Time: " + timeLeft.ToString("F1");
+        StageHud.SetStatus("Time " + timeLeft.ToString("F1"));
     }
 }

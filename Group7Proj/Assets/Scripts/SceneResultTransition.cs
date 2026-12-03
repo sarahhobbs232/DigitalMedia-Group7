@@ -7,6 +7,8 @@ public class SceneResultTransition : MonoBehaviour
     [SerializeField] private float resultZoomSize = 2f;
     [SerializeField] private float zoomDuration = 0.7f;
     [SerializeField] private float resultDuration = 1.1f;
+    [SerializeField] private float shakeDuration = 0.35f;
+    [SerializeField] private float shakeStrength = 0.25f;
     [SerializeField] private float textVerticalOffset = -1.2f;
     [SerializeField] private AnimationCurve easing = null;
 
@@ -28,6 +30,9 @@ public class SceneResultTransition : MonoBehaviour
 
         // The result zoom runs on unscaled time, so pausing stays locked until the next scene loads.
         PauseMenu.BlockPausing();
+        Time.timeScale = 0f; // GameStatManager turns it back on when the next scene loads.
+        GameFeel.Burst(player.position, victory ? Color.yellow : Color.red);
+        AudioManager.Play(victory ? "sfx_win" : "sfx_lose");
 
         transitionRoutine = StartCoroutine(PlayRoutine(player, victory, nextSceneIndex));
     }
@@ -59,6 +64,9 @@ public class SceneResultTransition : MonoBehaviour
                 originalSize,
                 resultZoomSize,
                 easedProgress);
+
+            if (!victory && elapsed < shakeDuration)
+                transitionCamera.transform.position += (Vector3)(Random.insideUnitCircle * shakeStrength * (1f - elapsed / shakeDuration));
 
             yield return null;
         }

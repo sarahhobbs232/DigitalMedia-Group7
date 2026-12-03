@@ -20,6 +20,7 @@ public class BHPlayerHitDetection : MonoBehaviour
     public void OnTriggerEnter2D(Collider2D other){
         if(other.gameObject.CompareTag("Bullet") && !finished){
             finished = true;
+            AudioManager.Play("sfx_hit");
             Destroy(other.gameObject);
             if (manager == null)
                 manager = FindFirstObjectByType<BulletHellManager>();

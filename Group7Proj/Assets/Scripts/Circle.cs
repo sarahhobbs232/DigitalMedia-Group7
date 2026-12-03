@@ -12,7 +12,7 @@ public class Circle : MonoBehaviour
         float halfW = cam.orthographicSize * cam.aspect - padding;
         transform.position = new Vector2(
             Random.Range(-halfW, halfW),
-            Random.Range(-halfH, halfH));
+            Random.Range(-halfH, halfH - 1f)); // Keeps clear of the HUD along the top.
     }
 
     void OnMouseDown()

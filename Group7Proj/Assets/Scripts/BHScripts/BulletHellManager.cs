@@ -26,6 +26,7 @@ public class BulletHellManager : MonoBehaviour
             return;
 
         timeLimit -= Time.deltaTime;
+        StageHud.SetStatus("Survive " + Mathf.Max(0f, timeLimit).ToString("F1"));
         if(timeLimit <= 0){
             Finish(true);
         }

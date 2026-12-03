@@ -13,6 +13,12 @@ public class MainMenu : MonoBehaviour
         GameStatManager.StartNewRun();
     }
 
+    // Stage select buttons. The index is the stage's place in GameStatManager.SceneNames.
+    public void StartStage(int index)
+    {
+        GameStatManager.StartRunAt(index);
+    }
+
     public void QuitGame()
     {
         GameStatManager.QuitGame();
